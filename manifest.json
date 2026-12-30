@@ -1,0 +1,48 @@
+{
+  "name": "Remboursements",
+  "short_name": "Remboursements",
+  "description": "Suivi des remboursements — commande en ligne, logement, transfert d'argent",
+  "lang": "fr",
+  "dir": "ltr",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#0b0e14",
+  "theme_color": "#0b0e14",
+  "categories": ["finance", "productivity", "utilities"],
+  "icons": [
+    {
+      "src": "./assets/icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./assets/icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./assets/icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "À relancer",
+      "short_name": "Relances",
+      "description": "Voir les dossiers à relancer",
+      "url": "./index.html#relances"
+    },
+    {
+      "name": "Ajouter un dossier",
+      "short_name": "Ajouter",
+      "description": "Nouveau remboursement",
+      "url": "./index.html#nouveau"
+    }
+  ]
+}
