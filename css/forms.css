@@ -1,0 +1,803 @@
+/* ═══════════════════════════════════════════════════════════════
+   FORMS.CSS — Formulaires, champs, modales, pièces jointes
+   ═══════════════════════════════════════════════════════════════ */
+
+/* ─────────────────────────────────────────────────────────────
+   1. GROUPES DE FORMULAIRE
+   ───────────────────────────────────────────────────────────── */
+.form-group {
+    margin-bottom: var(--sp-4);
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.form-group:last-child {
+    margin-bottom: 0;
+}
+
+.form-group label {
+    font-size: 0.7rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    color: var(--text-muted);
+}
+
+.form-group label .required {
+    color: var(--red);
+    margin-left: 2px;
+}
+
+/* Aide sous un champ */
+.form-hint {
+    font-size: 0.7rem;
+    color: var(--text-muted);
+    line-height: 1.35;
+    margin-top: 2px;
+}
+
+/* Message d'erreur sous un champ */
+.form-error {
+    font-size: 0.72rem;
+    color: var(--red);
+    font-weight: 500;
+    margin-top: 2px;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+}
+
+/* ─────────────────────────────────────────────────────────────
+   2. CHAMPS (input, select, textarea)
+   ───────────────────────────────────────────────────────────── */
+.form-group input[type="text"],
+.form-group input[type="number"],
+.form-group input[type="date"],
+.form-group input[type="tel"],
+.form-group input[type="email"],
+.form-group input[type="password"],
+.form-group select,
+.form-group textarea {
+    width: 100%;
+    padding: 12px 14px;
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--border);
+    background: var(--surface-2);
+    color: #fff;
+    font-size: 16px; /* ≥ 16px obligatoire pour éviter le zoom iOS */
+    font-family: inherit;
+    outline: none;
+    transition: all var(--transition-fast);
+    -webkit-appearance: none;
+    appearance: none;
+}
+
+.form-group input::placeholder,
+.form-group textarea::placeholder {
+    color: var(--text-muted);
+}
+
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+    border-color: var(--accent);
+    box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.15);
+    background: var(--surface-3);
+}
+
+/* État d'erreur */
+.form-group.has-error input,
+.form-group.has-error select,
+.form-group.has-error textarea {
+    border-color: var(--red);
+    box-shadow: 0 0 0 3px rgba(255, 69, 58, 0.12);
+}
+
+/* Textarea */
+.form-group textarea {
+    resize: vertical;
+    min-height: 70px;
+    line-height: 1.45;
+}
+
+/* Select : chevron personnalisé */
+.form-group select {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath fill='%236b7280' d='M6 8L0 0h12z'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 14px center;
+    padding-right: 38px;
+    cursor: pointer;
+}
+
+.form-group select option {
+    background: var(--surface-2);
+    color: #fff;
+}
+
+/* Input date : icône calendrier iOS/Chrome */
+.form-group input[type="date"]::-webkit-calendar-picker-indicator {
+    filter: invert(0.6);
+    cursor: pointer;
+}
+
+/* Input number : on cache les flèches */
+.form-group input[type="number"]::-webkit-inner-spin-button,
+.form-group input[type="number"]::-webkit-outer-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+}
+
+.form-group input[type="number"] {
+    -moz-appearance: textfield;
+    appearance: textfield;
+}
+
+/* ─────────────────────────────────────────────────────────────
+   3. LIGNE DE 2 CHAMPS CÔTE À CÔTE
+   ───────────────────────────────────────────────────────────── */
+.form-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: var(--sp-3);
+    margin-bottom: var(--sp-4);
+}
+
+.form-row .form-group {
+    margin-bottom: 0;
+}
+
+/* Sur petits écrans, on passe en colonne */
+@media (max-width: 380px) {
+    .form-row {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* ─────────────────────────────────────────────────────────────
+   4. CHAMPS PARTICULIERS
+   ───────────────────────────────────────────────────────────── */
+
+/* Champ avec préfixe/suffixe (ex. montant en €) */
+.input-affix {
+    position: relative;
+    display: flex;
+    align-items: center;
+}
+
+.input-affix .affix {
+    position: absolute;
+    font-size: 0.9rem;
+    color: var(--text-muted);
+    font-weight: 500;
+    pointer-events: none;
+}
+
+.input-affix .affix-left {
+    left: 14px;
+}
+
+.input-affix .affix-right {
+    right: 14px;
+}
+
+.input-affix input {
+    width: 100%;
+    padding: 12px 14px;
+}
+
+.input-affix.has-left input  { padding-left: 30px; }
+.input-affix.has-right input { padding-right: 36px; }
+
+/* Recherche dans le formulaire (ville, boutique…) */
+.input-with-icon {
+    position: relative;
+}
+
+.input-with-icon .input-icon {
+    position: absolute;
+    left: 14px;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 0.9rem;
+    color: var(--text-muted);
+    pointer-events: none;
+}
+
+.input-with-icon input {
+    padding-left: 38px;
+}
+
+/* ─────────────────────────────────────────────────────────────
+   5. TOGGLE (interrupteur iOS)
+   ───────────────────────────────────────────────────────────── */
+.toggle-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--sp-3);
+    padding: var(--sp-3) 0;
+    border-bottom: 1px solid var(--border);
+}
+
+.toggle-row:last-child {
+    border-bottom: none;
+}
+
+.toggle-label {
+    flex: 1;
+    min-width: 0;
+}
+
+.toggle-label .title {
+    font-size: 0.9rem;
+    font-weight: 500;
+    color: #fff;
+}
+
+.toggle-label .subtitle {
+    font-size: 0.72rem;
+    color: var(--text-muted);
+    margin-top: 2px;
+    line-height: 1.35;
+}
+
+.toggle {
+    position: relative;
+    flex-shrink: 0;
+    width: 50px;
+    height: 30px;
+    border-radius: var(--radius-full);
+    background: var(--surface-3);
+    border: 1px solid var(--border-light);
+    cursor: pointer;
+    transition: background var(--transition-fast),
+                border-color var(--transition-fast);
+    -webkit-tap-highlight-color: transparent;
+}
+
+.toggle::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 3px;
+    transform: translateY(-50%);
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    background: #fff;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.3);
+    transition: left var(--transition-fast);
+}
+
+.toggle.active {
+    background: var(--accent);
+    border-color: var(--accent);
+}
+
+.toggle.active::after {
+    left: calc(100% - 27px);
+}
+
+/* ─────────────────────────────────────────────────────────────
+   6. SEGMENTED CONTROL (choix de priorité, statut…)
+   ───────────────────────────────────────────────────────────── */
+.segmented {
+    display: flex;
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    padding: 3px;
+    gap: 2px;
+}
+
+.segmented-item {
+    flex: 1;
+    padding: 8px 6px;
+    border-radius: var(--radius-xs);
+    font-size: 0.78rem;
+    font-weight: 600;
+    color: var(--text-secondary);
+    text-align: center;
+    cursor: pointer;
+    transition: all var(--transition-fast);
+    background: transparent;
+    border: none;
+    -webkit-tap-highlight-color: transparent;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.segmented-item.active {
+    background: var(--surface-3);
+    color: #fff;
+    box-shadow: 0 1px 4px rgba(0, 0, 0, 0.25);
+}
+
+.segmented-item.active.prio-haute {
+    background: var(--prio-haute-bg);
+    color: var(--prio-haute-fg);
+}
+
+.segmented-item.active.prio-normale {
+    background: var(--prio-normale-bg);
+    color: var(--prio-normale-fg);
+}
+
+.segmented-item.active.prio-basse {
+    background: var(--prio-basse-bg);
+    color: var(--prio-basse-fg);
+}
+
+/* ─────────────────────────────────────────────────────────────
+   7. SECTIONS DE FORMULAIRE
+   ───────────────────────────────────────────────────────────── */
+.form-section {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: var(--sp-4);
+    margin-bottom: var(--sp-4);
+}
+
+.form-section-title {
+    font-size: 0.72rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.6px;
+    color: var(--text-muted);
+    margin-bottom: var(--sp-3);
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.form-section-title .icon {
+    font-size: 0.9rem;
+    opacity: 0.8;
+}
+
+/* ─────────────────────────────────────────────────────────────
+   8. PIÈCES JOINTES (photos)
+   ───────────────────────────────────────────────────────────── */
+.attachments {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--sp-2);
+}
+
+.attachment-item {
+    position: relative;
+    width: 84px;
+    height: 84px;
+    border-radius: var(--radius-sm);
+    overflow: hidden;
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+}
+
+.attachment-item img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+.attachment-remove {
+    position: absolute;
+    top: 3px;
+    right: 3px;
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    background: rgba(0, 0, 0, 0.7);
+    color: #fff;
+    font-size: 0.75rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    border: none;
+    line-height: 1;
+}
+
+.attachment-remove:active {
+    background: var(--red);
+}
+
+/* Bouton "ajouter une photo" */
+.attachment-add {
+    width: 84px;
+    height: 84px;
+    border-radius: var(--radius-sm);
+    border: 1.5px dashed var(--border-light);
+    background: transparent;
+    color: var(--text-muted);
+    font-size: 1.5rem;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 3px;
+    cursor: pointer;
+    transition: all var(--transition-fast);
+    -webkit-tap-highlight-color: transparent;
+}
+
+.attachment-add .text {
+    font-size: 0.62rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.3px;
+}
+
+.attachment-add:active {
+    border-color: var(--accent);
+    color: var(--accent);
+    background: rgba(59, 130, 246, 0.08);
+}
+
+.attachment-add:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+}
+
+/* ─────────────────────────────────────────────────────────────
+   9. BOÎTE DE CONFIRMATION (dans #confirmOverlay)
+   ───────────────────────────────────────────────────────────── */
+.confirm-box {
+    width: 100%;
+    max-width: 360px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    padding: var(--sp-5);
+    text-align: center;
+    box-shadow: var(--shadow-lg);
+    animation: confirmPop 0.25s cubic-bezier(0.25, 0.1, 0.25, 1);
+}
+
+@keyframes confirmPop {
+    from { transform: scale(0.9); opacity: 0; }
+    to   { transform: scale(1); opacity: 1; }
+}
+
+.confirm-box .confirm-icon {
+    font-size: 2.25rem;
+    margin-bottom: var(--sp-3);
+}
+
+.confirm-box .confirm-title {
+    font-size: 1.05rem;
+    font-weight: 700;
+    color: #fff;
+    margin-bottom: var(--sp-2);
+    letter-spacing: -0.2px;
+}
+
+.confirm-box .confirm-text {
+    font-size: 0.85rem;
+    color: var(--text-secondary);
+    line-height: 1.45;
+    margin-bottom: var(--sp-5);
+}
+
+.confirm-actions {
+    display: flex;
+    gap: var(--sp-2);
+}
+
+.confirm-actions .btn {
+    flex: 1;
+}
+
+/* ─────────────────────────────────────────────────────────────
+   10. BARRE D'ACTIONS DU FORMULAIRE (bas)
+   ───────────────────────────────────────────────────────────── */
+.form-actions {
+    display: flex;
+    gap: var(--sp-2);
+    padding: var(--sp-4);
+    padding-bottom: calc(var(--safe-bottom) + var(--sp-4));
+    background: rgba(18, 22, 30, 0.92);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border-top: 1px solid var(--border);
+    flex-shrink: 0;
+}
+
+.form-actions .btn {
+    flex: 1;
+}
+
+/* ─────────────────────────────────────────────────────────────
+   11. LIGNE DE DÉTAIL (lecture seule dans la vue détail)
+   ───────────────────────────────────────────────────────────── */
+.detail-row {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: var(--sp-3);
+    padding: var(--sp-3) 0;
+    border-bottom: 1px solid var(--border);
+}
+
+.detail-row:last-child {
+    border-bottom: none;
+}
+
+.detail-row .detail-label {
+    flex-shrink: 0;
+    font-size: 0.72rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.4px;
+    color: var(--text-muted);
+    padding-top: 2px;
+}
+
+.detail-row .detail-value {
+    flex: 1;
+    text-align: right;
+    font-size: 0.88rem;
+    font-weight: 500;
+    color: #e5e7eb;
+    word-break: break-word;
+    min-width: 0;
+}
+
+.detail-row .detail-value.amount {
+    font-size: 1.0625rem;
+    font-weight: 700;
+    color: #fff;
+}
+
+.detail-row .detail-value.mono {
+    font-family: var(--font-mono);
+    font-size: 0.82rem;
+}
+
+.detail-row .detail-value a {
+    color: var(--accent);
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.detail-row .detail-value a:active {
+    opacity: 0.7;
+}
+
+/* ─────────────────────────────────────────────────────────────
+   12. HISTORIQUE DE STATUT
+   ───────────────────────────────────────────────────────────── */
+.history-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+    position: relative;
+}
+
+.history-item {
+    display: flex;
+    gap: var(--sp-3);
+    padding: var(--sp-3) 0;
+    position: relative;
+}
+
+/* Ligne verticale entre les entrées */
+.history-item::before {
+    content: '';
+    position: absolute;
+    left: 7px;
+    top: 0;
+    bottom: 0;
+    width: 2px;
+    background: var(--border);
+}
+
+.history-item:first-child::before { top: 50%; }
+.history-item:last-child::before  { bottom: 50%; }
+
+.history-dot {
+    position: relative;
+    z-index: 1;
+    flex-shrink: 0;
+    width: 16px;
+    height: 16px;
+    border-radius: 50%;
+    background: var(--surface-2);
+    border: 2px solid var(--border-light);
+    margin-top: 2px;
+}
+
+.history-dot.attente  { border-color: var(--amber); }
+.history-dot.encours  { border-color: var(--accent); }
+.history-dot.termine  { border-color: var(--green); }
+.history-dot.refuse   { border-color: var(--red); }
+
+.history-content {
+    flex: 1;
+    min-width: 0;
+}
+
+.history-change {
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: #fff;
+    line-height: 1.3;
+}
+
+.history-date {
+    font-size: 0.7rem;
+    color: var(--text-muted);
+    margin-top: 2px;
+}
+
+/* ─────────────────────────────────────────────────────────────
+   13. CHOIX DE CATÉGORIE (grille)
+   ───────────────────────────────────────────────────────────── */
+.category-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: var(--sp-2);
+}
+
+.category-option {
+    padding: var(--sp-3);
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--border);
+    background: var(--surface-2);
+    color: var(--text-secondary);
+    font-size: 0.82rem;
+    font-weight: 600;
+    text-align: center;
+    cursor: pointer;
+    transition: all var(--transition-fast);
+    -webkit-tap-highlight-color: transparent;
+    line-height: 1.25;
+}
+
+.category-option:active {
+    transform: scale(0.97);
+}
+
+.category-option.active {
+    border-color: var(--accent);
+    background: rgba(59, 130, 246, 0.15);
+    color: #60a5fa;
+    box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
+}
+
+/* ─────────────────────────────────────────────────────────────
+   14. RECHERCHE DANS UN CHAMP (typeahead simple)
+   ───────────────────────────────────────────────────────────── */
+.typeahead-list {
+    position: absolute;
+    top: calc(100% + 4px);
+    left: 0;
+    right: 0;
+    background: var(--surface-3);
+    border: 1px solid var(--border-light);
+    border-radius: var(--radius-sm);
+    box-shadow: var(--shadow-md);
+    max-height: 200px;
+    overflow-y: auto;
+    z-index: 20;
+}
+
+.typeahead-item {
+    padding: 10px 14px;
+    font-size: 0.85rem;
+    color: var(--text);
+    cursor: pointer;
+    transition: background var(--transition-fast);
+    border-bottom: 1px solid var(--border);
+}
+
+.typeahead-item:last-child { border-bottom: none; }
+
+.typeahead-item:active,
+.typeahead-item:hover {
+    background: var(--surface-2);
+}
+
+/* ─────────────────────────────────────────────────────────────
+   15. LIGNE DE STATUT RAPIDE (dans la vue détail)
+   ───────────────────────────────────────────────────────────── */
+.quick-status-row {
+    display: flex;
+    gap: 6px;
+    margin-bottom: var(--sp-3);
+}
+
+.quick-status-btn {
+    flex: 1;
+    padding: 10px 8px;
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--border);
+    background: var(--surface-2);
+    color: var(--text-secondary);
+    font-size: 0.72rem;
+    font-weight: 600;
+    text-align: center;
+    cursor: pointer;
+    transition: all var(--transition-fast);
+    -webkit-tap-highlight-color: transparent;
+    white-space: nowrap;
+}
+
+.quick-status-btn:active {
+    transform: scale(0.95);
+}
+
+.quick-status-btn.active.attente {
+    background: var(--statut-attente-bg);
+    border-color: var(--amber);
+    color: var(--statut-attente-fg);
+}
+
+.quick-status-btn.active.encours {
+    background: var(--statut-encours-bg);
+    border-color: var(--accent);
+    color: var(--statut-encours-fg);
+}
+
+.quick-status-btn.active.termine {
+    background: var(--statut-termine-bg);
+    border-color: var(--green);
+    color: var(--statut-termine-fg);
+}
+
+.quick-status-btn.active.refuse {
+    background: var(--statut-refuse-bg);
+    border-color: var(--red);
+    color: var(--statut-refuse-fg);
+}
+
+/* ─────────────────────────────────────────────────────────────
+   16. NOTE RAPIDE (ajout depuis la vue détail)
+   ───────────────────────────────────────────────────────────── */
+.quick-note {
+    display: flex;
+    gap: var(--sp-2);
+    margin-bottom: var(--sp-3);
+}
+
+.quick-note input {
+    flex: 1;
+    padding: 10px 14px;
+    border-radius: var(--radius-full);
+    border: 1px solid var(--border);
+    background: var(--surface-2);
+    color: #fff;
+    font-size: 16px;
+    outline: none;
+    transition: all var(--transition-fast);
+}
+
+.quick-note input:focus {
+    border-color: var(--accent);
+    box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.15);
+}
+
+.quick-note button {
+    flex-shrink: 0;
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    background: var(--accent);
+    color: #fff;
+    font-size: 1.1rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    border: none;
+    transition: all var(--transition-fast);
+}
+
+.quick-note button:active {
+    transform: scale(0.9);
+    background: var(--accent-strong);
+}
