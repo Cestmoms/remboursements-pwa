@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+
+    <!-- Viewport : plein écran + safe area iPhone (encoche + barre du bas) -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+
+    <!-- PWA / iOS : comportement "app native" -->
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="Remboursements">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="theme-color" content="#0b0e14">
+    <meta name="format-detection" content="telephone=no">
+
+    <!-- Manifest + icônes -->
+    <link rel="manifest" href="./manifest.json">
+    <link rel="apple-touch-icon" href="./assets/icons/apple-touch-icon.png">
+    <link rel="icon" type="image/svg+xml" href="./assets/icons/icon.svg">
+
+    <title>Remboursements</title>
+
+    <!-- Styles (chargés dans cet ordre : base → layout → composants → formulaires → écrans) -->
+    <link rel="stylesheet" href="./css/base.css">
+    <link rel="stylesheet" href="./css/layout.css">
+    <link rel="stylesheet" href="./css/components.css">
+    <link rel="stylesheet" href="./css/forms.css">
+    <link rel="stylesheet" href="./css/screens.css">
+</head>
+<body>
+
+    <!-- ═══════════════════════════════════════════════════════════
+         ÉCRAN DE VERROUILLAGE PIN
+         Vide au démarrage. Rempli par js/screens/lock.js si un PIN
+         est activé. Sinon reste caché (attribut hidden).
+         ═══════════════════════════════════════════════════════════ -->
+    <div id="lockScreen" class="lock-screen" hidden></div>
+
+    <!-- ═══════════════════════════════════════════════════════════
+         APPLICATION PRINCIPALE
+         Contient les 4 onglets + la tab bar. Chaque écran est
+         une <section> vide au départ, remplie par son module JS.
+         ═══════════════════════════════════════════════════════════ -->
+    <div id="mainApp" class="main-app">
+
+        <main id="screenContainer" class="screen-container">
+            <!-- Onglet Dossiers (écran par défaut) -->
+            <section id="screen-dossiers" class="screen" data-screen="dossiers"></section>
+
+            <!-- Onglet À relancer -->
+            <section id="screen-relances" class="screen" data-screen="relances" hidden></section>
+
+            <!-- Onglet Stats -->
+            <section id="screen-stats" class="screen" data-screen="stats" hidden></section>
+
+            <!-- Onglet Réglages -->
+            <section id="screen-reglages" class="screen" data-screen="reglages" hidden></section>
+        </main>
+
+        <nav id="tabBar" class="tab-bar" aria-label="Navigation principale"></nav>
+    </div>
+
+    <!-- ═══════════════════════════════════════════════════════════
+         OVERLAYS (couches par-dessus l'app)
+         - detailOverlay : vue détail d'un dossier
+         - formOverlay   : formulaire ajout / édition (plein écran)
+         - confirmOverlay: petite boîte de confirmation
+         ═══════════════════════════════════════════════════════════ -->
+    <div id="detailOverlay" class="overlay" hidden></div>
+    <div id="formOverlay" class="overlay" hidden></div>
+    <div id="confirmOverlay" class="overlay" hidden></div>
+
+    <!-- ═══════════════════════════════════════════════════════════
+         CONTENEUR DES TOASTS (notifications éphémères)
+         aria-live="polite" pour que les lecteurs d'écran annoncent.
+         ═══════════════════════════════════════════════════════════ -->
+    <div id="toastContainer" class="toast-container" aria-live="polite"></div>
+
+    <!-- Point d'entrée JS (module ES) -->
+    <script type="module" src="./js/app.js"></script>
+
+</body>
+</html>
