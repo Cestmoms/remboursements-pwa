@@ -7,7 +7,7 @@ Installable sur écran d'accueil iPhone, fonctionne hors-ligne, données 100 % l
 
 Une fois déployée sur GitHub Pages :
 
-**https://mementomorixxx.github.io/remboursements-pwa/**
+**https://cestmoms.github.io/remboursements-pwa/**
 
 ## Installation sur iPhone
 
