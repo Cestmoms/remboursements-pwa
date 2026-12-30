@@ -1,0 +1,724 @@
+/* ═══════════════════════════════════════════════════════════════
+   COMPONENTS.CSS — Cartes, chips, boutons, badges, toasts
+   ═══════════════════════════════════════════════════════════════ */
+
+/* ─────────────────────────────────────────────────────────────
+   1. BOUTONS
+   ───────────────────────────────────────────────────────────── */
+.btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    padding: 10px 18px;
+    border-radius: var(--radius-full);
+    font-size: 0.875rem;
+    font-weight: 600;
+    letter-spacing: 0.1px;
+    cursor: pointer;
+    transition: all var(--transition-fast);
+    white-space: nowrap;
+    background: var(--surface-2);
+    color: var(--text);
+    border: 1px solid transparent;
+    -webkit-tap-highlight-color: transparent;
+    user-select: none;
+}
+
+.btn:active {
+    transform: scale(0.96);
+}
+
+.btn:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+    transform: none;
+}
+
+.btn-primary {
+    background: var(--accent);
+    color: #fff;
+    box-shadow: 0 0 16px rgba(59, 130, 246, 0.25);
+}
+.btn-primary:active { background: var(--accent-strong); }
+
+.btn-secondary {
+    background: var(--surface-3);
+    border-color: var(--border-light);
+}
+.btn-secondary:active { background: #2a3346; }
+
+.btn-danger {
+    background: var(--red);
+    color: #fff;
+}
+.btn-danger:active { background: #d93a2f; }
+
+.btn-ghost {
+    background: transparent;
+    color: var(--text-secondary);
+}
+.btn-ghost:active {
+    background: rgba(255, 255, 255, 0.06);
+    color: #fff;
+}
+
+.btn-sm {
+    padding: 7px 14px;
+    font-size: 0.78rem;
+}
+
+.btn-xs {
+    padding: 5px 10px;
+    font-size: 0.72rem;
+}
+
+.btn-icon {
+    padding: 8px;
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    font-size: 1rem;
+}
+
+/* ─────────────────────────────────────────────────────────────
+   2. CHIPS (filtres)
+   ───────────────────────────────────────────────────────────── */
+.chips-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    padding: var(--sp-2) 0;
+}
+
+.chips-scroll {
+    display: flex;
+    gap: 6px;
+    overflow-x: auto;
+    padding: var(--sp-2) 0;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+}
+.chips-scroll::-webkit-scrollbar { display: none; }
+
+.chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 7px 13px;
+    border-radius: var(--radius-full);
+    border: 1px solid var(--border);
+    background: var(--surface-2);
+    color: var(--text-secondary);
+    font-size: 0.75rem;
+    font-weight: 500;
+    letter-spacing: 0.1px;
+    white-space: nowrap;
+    cursor: pointer;
+    transition: all var(--transition-fast);
+    -webkit-tap-highlight-color: transparent;
+    user-select: none;
+    flex-shrink: 0;
+}
+
+.chip:active {
+    transform: scale(0.95);
+    background: var(--surface-3);
+}
+
+.chip.active {
+    background: var(--accent);
+    color: #fff;
+    border-color: var(--accent);
+    font-weight: 600;
+    box-shadow: 0 0 12px rgba(59, 130, 246, 0.3);
+}
+
+.chip .count {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 18px;
+    height: 18px;
+    padding: 0 5px;
+    border-radius: var(--radius-full);
+    background: rgba(255, 255, 255, 0.15);
+    font-size: 0.68rem;
+    font-weight: 700;
+    line-height: 1;
+}
+
+.chip.active .count {
+    background: rgba(255, 255, 255, 0.28);
+}
+
+/* Chips de priorité (colorées) */
+.chip.prio-haute.active { background: var(--red); border-color: var(--red); box-shadow: 0 0 12px rgba(255,69,58,0.35); }
+.chip.prio-normale.active { background: var(--accent); border-color: var(--accent); }
+.chip.prio-basse.active { background: #6b7280; border-color: #6b7280; box-shadow: none; }
+
+/* ─────────────────────────────────────────────────────────────
+   3. BARRE DE RECHERCHE
+   ───────────────────────────────────────────────────────────── */
+.search-bar {
+    position: relative;
+    flex: 1;
+    min-width: 0;
+}
+
+.search-bar input {
+    width: 100%;
+    padding: 10px 14px 10px 38px;
+    border-radius: var(--radius-full);
+    border: 1px solid var(--border);
+    background: var(--surface-2);
+    color: #fff;
+    font-size: 0.875rem;
+    transition: all var(--transition-fast);
+    outline: none;
+}
+
+.search-bar input:focus {
+    border-color: var(--accent);
+    box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.15);
+    background: var(--surface-3);
+}
+
+.search-bar .search-icon {
+    position: absolute;
+    left: 14px;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 0.9rem;
+    color: var(--text-muted);
+    pointer-events: none;
+}
+
+.search-bar .search-clear {
+    position: absolute;
+    right: 8px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 26px;
+    height: 26px;
+    border-radius: 50%;
+    background: var(--surface-3);
+    color: var(--text-secondary);
+    font-size: 0.8rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    border: none;
+}
+
+.search-bar .search-clear:active {
+    background: #2a3346;
+}
+
+/* ─────────────────────────────────────────────────────────────
+   4. CARTE DE DOSSIER
+   ───────────────────────────────────────────────────────────── */
+.card-list {
+    display: flex;
+    flex-direction: column;
+    gap: var(--sp-3);
+}
+
+.card {
+    position: relative;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: var(--sp-4);
+    transition: transform var(--transition-fast),
+                border-color var(--transition-fast),
+                box-shadow var(--transition-fast);
+    box-shadow: var(--shadow-sm);
+    cursor: pointer;
+    overflow: hidden;
+    -webkit-tap-highlight-color: transparent;
+}
+
+.card:active {
+    transform: scale(0.985);
+    border-color: var(--border-light);
+}
+
+/* Liseré coloré à gauche selon le statut */
+.card::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 0;
+    bottom: 0;
+    width: 3px;
+    background: var(--text-muted);
+    transition: background var(--transition-fast);
+}
+
+.card.statut-attente::before { background: var(--amber); }
+.card.statut-encours::before { background: var(--accent); }
+.card.statut-termine::before { background: var(--green); }
+.card.statut-refuse::before  { background: var(--red); }
+
+/* En-tête de carte : nom + catégorie */
+.card-header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: var(--sp-2);
+    margin-bottom: var(--sp-3);
+}
+
+.card-title {
+    font-size: 1rem;
+    font-weight: 600;
+    color: #fff;
+    letter-spacing: -0.2px;
+    line-height: 1.25;
+    word-break: break-word;
+}
+
+.card-category {
+    flex-shrink: 0;
+    font-size: 0.65rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    padding: 4px 8px;
+    border-radius: var(--radius-xs);
+    background: var(--surface-3);
+    color: var(--text-secondary);
+    white-space: nowrap;
+}
+
+/* Couleurs de catégorie */
+.card-category.cat-commande  { background: rgba(59, 130, 246, 0.15); color: #60a5fa; }
+.card-category.cat-logement  { background: rgba(245, 158, 11, 0.15); color: #fbbf24; }
+.card-category.cat-transfert { background: rgba(52, 199, 89, 0.15);  color: #34c759; }
+.card-category.cat-autre     { background: rgba(107, 114, 128, 0.15); color: #b0b8c5; }
+
+/* Lignes d'information */
+.card-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--sp-2);
+    font-size: 0.8rem;
+    margin-bottom: 6px;
+}
+
+.card-row:last-of-type { margin-bottom: 0; }
+
+.card-row .label {
+    color: var(--text-muted);
+    font-size: 0.7rem;
+    text-transform: uppercase;
+    letter-spacing: 0.4px;
+    font-weight: 500;
+    flex-shrink: 0;
+}
+
+.card-row .value {
+    color: #d1d5db;
+    font-weight: 500;
+    text-align: right;
+    word-break: break-word;
+    min-width: 0;
+}
+
+.card-row .value.mono {
+    font-family: var(--font-mono);
+    font-size: 0.78rem;
+}
+
+.card-row .value.amount {
+    font-size: 1.0625rem;
+    font-weight: 700;
+    color: #fff;
+}
+
+.card-row .value.notes {
+    font-style: italic;
+    color: #9ca3af;
+    font-weight: 400;
+}
+
+/* Pied de carte : statut + actions */
+.card-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--sp-2);
+    margin-top: var(--sp-3);
+    padding-top: var(--sp-3);
+    border-top: 1px solid var(--border);
+}
+
+.card-actions {
+    display: flex;
+    gap: 2px;
+}
+
+.card-action-btn {
+    width: 32px;
+    height: 32px;
+    border-radius: var(--radius-xs);
+    background: transparent;
+    color: var(--text-muted);
+    font-size: 0.85rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: all var(--transition-fast);
+    border: none;
+}
+
+.card-action-btn:active {
+    background: rgba(255, 255, 255, 0.08);
+    color: #fff;
+}
+
+.card-action-btn.delete:active {
+    background: rgba(255, 69, 58, 0.15);
+    color: var(--red);
+}
+
+/* ─────────────────────────────────────────────────────────────
+   5. BADGES DE STATUT
+   ───────────────────────────────────────────────────────────── */
+.badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 4px 10px;
+    border-radius: var(--radius-full);
+    font-size: 0.68rem;
+    font-weight: 700;
+    letter-spacing: 0.3px;
+    text-transform: uppercase;
+    white-space: nowrap;
+    line-height: 1;
+}
+
+.badge.badge-attente {
+    background: var(--statut-attente-bg);
+    color: var(--statut-attente-fg);
+}
+
+.badge.badge-encours {
+    background: var(--statut-encours-bg);
+    color: var(--statut-encours-fg);
+}
+
+.badge.badge-termine {
+    background: var(--statut-termine-bg);
+    color: var(--statut-termine-fg);
+}
+
+.badge.badge-refuse {
+    background: var(--statut-refuse-bg);
+    color: var(--statut-refuse-fg);
+}
+
+/* ─────────────────────────────────────────────────────────────
+   6. BADGES DE PRIORITÉ
+   ───────────────────────────────────────────────────────────── */
+.badge-prio {
+    display: inline-flex;
+    align-items: center;
+    gap: 3px;
+    padding: 3px 8px;
+    border-radius: var(--radius-xs);
+    font-size: 0.65rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.4px;
+    line-height: 1;
+}
+
+.badge-prio.haute   { background: var(--prio-haute-bg);   color: var(--prio-haute-fg); }
+.badge-prio.normale { background: var(--prio-normale-bg); color: var(--prio-normale-fg); }
+.badge-prio.basse   { background: var(--prio-basse-bg);   color: var(--prio-basse-fg); }
+
+/* ─────────────────────────────────────────────────────────────
+   7. BADGE "À RELANCER"
+   ───────────────────────────────────────────────────────────── */
+.badge-relance {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 4px 9px;
+    border-radius: var(--radius-full);
+    background: rgba(255, 69, 58, 0.15);
+    color: var(--red);
+    font-size: 0.68rem;
+    font-weight: 700;
+    letter-spacing: 0.2px;
+    line-height: 1;
+    animation: pulseRelance 2s ease-in-out infinite;
+}
+
+@keyframes pulseRelance {
+    0%, 100% { box-shadow: 0 0 0 0 rgba(255, 69, 58, 0.4); }
+    50%      { box-shadow: 0 0 0 6px rgba(255, 69, 58, 0); }
+}
+
+/* ─────────────────────────────────────────────────────────────
+   8. TOASTS (notifications éphémères)
+   ───────────────────────────────────────────────────────────── */
+.toast-container {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: calc(var(--tabbar-height) + var(--safe-bottom) + 16px);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+    z-index: 300;
+    pointer-events: none;
+    padding: 0 var(--sp-4);
+}
+
+.toast {
+    max-width: 100%;
+    padding: 10px 18px;
+    border-radius: var(--radius-full);
+    background: rgba(33, 40, 55, 0.96);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border: 1px solid var(--border-light);
+    color: #fff;
+    font-size: 0.82rem;
+    font-weight: 500;
+    box-shadow: var(--shadow-md);
+    animation: toastSlideIn 0.3s cubic-bezier(0.25, 0.1, 0.25, 1);
+    pointer-events: auto;
+    text-align: center;
+}
+
+.toast.toast-success {
+    border-color: rgba(52, 199, 89, 0.4);
+    background: rgba(20, 45, 30, 0.96);
+    color: #a7f3c0;
+}
+
+.toast.toast-error {
+    border-color: rgba(255, 69, 58, 0.4);
+    background: rgba(45, 20, 20, 0.96);
+    color: #fecaca;
+}
+
+.toast.toast-hide {
+    animation: toastSlideOut 0.25s ease forwards;
+}
+
+@keyframes toastSlideIn {
+    from { transform: translateY(20px) scale(0.95); opacity: 0; }
+    to   { transform: translateY(0) scale(1); opacity: 1; }
+}
+
+@keyframes toastSlideOut {
+    from { transform: translateY(0) scale(1); opacity: 1; }
+    to   { transform: translateY(16px) scale(0.95); opacity: 0; }
+}
+
+/* ─────────────────────────────────────────────────────────────
+   9. ÉTAT VIDE
+   ───────────────────────────────────────────────────────────── */
+.empty-state {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: var(--sp-8) var(--sp-4);
+    color: var(--text-muted);
+    gap: var(--sp-3);
+}
+
+.empty-state .empty-icon {
+    font-size: 3rem;
+    opacity: 0.6;
+}
+
+.empty-state .empty-title {
+    font-size: 1rem;
+    font-weight: 600;
+    color: var(--text-secondary);
+}
+
+.empty-state .empty-text {
+    font-size: 0.82rem;
+    max-width: 280px;
+    line-height: 1.45;
+}
+
+.empty-state .btn {
+    margin-top: var(--sp-2);
+}
+
+/* ─────────────────────────────────────────────────────────────
+   10. STATS (cartes de statistiques)
+   ───────────────────────────────────────────────────────────── */
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: var(--sp-3);
+    margin-bottom: var(--sp-4);
+}
+
+.stat-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: var(--sp-4);
+    display: flex;
+    align-items: center;
+    gap: var(--sp-3);
+    box-shadow: var(--shadow-sm);
+    transition: transform var(--transition-fast);
+}
+
+.stat-card:active {
+    transform: scale(0.98);
+}
+
+.stat-icon {
+    flex-shrink: 0;
+    width: 42px;
+    height: 42px;
+    border-radius: var(--radius-sm);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.15rem;
+}
+
+.stat-icon.blue   { background: rgba(59, 130, 246, 0.15); color: #60a5fa; }
+.stat-icon.green  { background: rgba(52, 199, 89, 0.15);  color: #34c759; }
+.stat-icon.amber  { background: rgba(245, 158, 11, 0.15); color: #fbbf24; }
+.stat-icon.red    { background: rgba(255, 69, 58, 0.15);  color: #ff453a; }
+.stat-icon.purple { background: rgba(139, 92, 246, 0.15); color: #a78bfa; }
+
+.stat-info { min-width: 0; }
+
+.stat-value {
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: #fff;
+    letter-spacing: -0.4px;
+    line-height: 1.15;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.stat-label {
+    font-size: 0.68rem;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    letter-spacing: 0.4px;
+    font-weight: 500;
+    margin-top: 2px;
+}
+
+/* ─────────────────────────────────────────────────────────────
+   11. BARRES DE RÉPARTITION (Stats)
+   ───────────────────────────────────────────────────────────── */
+.section-title {
+    font-size: 0.75rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.6px;
+    color: var(--text-muted);
+    margin: var(--sp-5) 0 var(--sp-3);
+}
+
+.repartition-list {
+    display: flex;
+    flex-direction: column;
+    gap: var(--sp-3);
+}
+
+.repartition-item {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    padding: var(--sp-3) var(--sp-4);
+}
+
+.repartition-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: var(--sp-2);
+    gap: var(--sp-2);
+}
+
+.repartition-label {
+    font-size: 0.82rem;
+    font-weight: 600;
+    color: #fff;
+}
+
+.repartition-count {
+    font-size: 0.75rem;
+    color: var(--text-secondary);
+    font-weight: 500;
+}
+
+.repartition-bar {
+    height: 6px;
+    border-radius: var(--radius-full);
+    background: var(--surface-3);
+    overflow: hidden;
+}
+
+.repartition-bar-fill {
+    height: 100%;
+    border-radius: var(--radius-full);
+    background: var(--accent);
+    transition: width 0.5s cubic-bezier(0.25, 0.1, 0.25, 1);
+}
+
+.repartition-bar-fill.green  { background: var(--green); }
+.repartition-bar-fill.amber  { background: var(--amber); }
+.repartition-bar-fill.red    { background: var(--red); }
+.repartition-bar-fill.purple { background: var(--purple); }
+
+/* ─────────────────────────────────────────────────────────────
+   12. SÉPARATEUR / DIVIDER
+   ───────────────────────────────────────────────────────────── */
+.divider {
+    height: 1px;
+    background: var(--border);
+    margin: var(--sp-4) 0;
+    border: none;
+}
+
+/* ─────────────────────────────────────────────────────────────
+   13. PUCES D'INFO (tags inline)
+   ───────────────────────────────────────────────────────────── */
+.tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 3px;
+    padding: 3px 8px;
+    border-radius: var(--radius-xs);
+    background: var(--surface-3);
+    color: var(--text-secondary);
+    font-size: 0.68rem;
+    font-weight: 600;
+    letter-spacing: 0.2px;
+    line-height: 1;
+}
+
+.tag.flag {
+    background: transparent;
+    padding: 0;
+    font-size: 0.95rem;
+}
