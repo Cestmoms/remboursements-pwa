@@ -1,0 +1,86 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg"
+     viewBox="0 0 512 512"
+     width="512"
+     height="512"
+     role="img"
+     aria-label="Remboursements">
+
+    <defs>
+        <!-- Dégradé principal : bleu accent → violet -->
+        <linearGradient id="bgGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#3b82f6"/>
+            <stop offset="50%" stop-color="#5b6cf0"/>
+            <stop offset="100%" stop-color="#8b5cf6"/>
+        </linearGradient>
+
+        <!-- Halo lumineux en haut à gauche (effet premium) -->
+        <radialGradient id="halo" cx="30%" cy="25%" r="60%">
+            <stop offset="0%" stop-color="#ffffff" stop-opacity="0.35"/>
+            <stop offset="100%" stop-color="#ffffff" stop-opacity="0"/>
+        </radialGradient>
+
+        <!-- Ombre douce sous le symbole -->
+        <filter id="dropShadow" x="-20%" y="-20%" width="140%" height="140%">
+            <feGaussianBlur in="SourceAlpha" stdDeviation="12"/>
+            <feOffset dx="0" dy="8" result="offsetblur"/>
+            <feComponentTransfer>
+                <feFuncA type="linear" slope="0.35"/>
+            </feComponentTransfer>
+            <feMerge>
+                <feMergeNode/>
+                <feMergeNode in="SourceGraphic"/>
+            </feMerge>
+        </filter>
+
+        <!-- Masque arrondi style iOS (super-ellipse) -->
+        <clipPath id="roundedSquare">
+            <rect x="0" y="0" width="512" height="512" rx="115" ry="115"/>
+        </clipPath>
+    </defs>
+
+    <!-- ─── FOND ARRONDI ─────────────────────────────────────── -->
+    <g clip-path="url(#roundedSquare)">
+        <!-- Dégradé principal -->
+        <rect x="0" y="0" width="512" height="512" fill="url(#bgGradient)"/>
+
+        <!-- Halo lumineux subtil -->
+        <rect x="0" y="0" width="512" height="512" fill="url(#halo)"/>
+
+        <!-- Cercles décoratifs discrets (profondeur) -->
+        <circle cx="420" cy="100" r="180" fill="#ffffff" opacity="0.04"/>
+        <circle cx="90" cy="430" r="140" fill="#000000" opacity="0.06"/>
+    </g>
+
+    <!-- ─── SYMBOLE CENTRAL : € + FLÈCHE DE REMBOURSEMENT ──── -->
+    <g filter="url(#dropShadow)" fill="none" stroke="#ffffff"
+       stroke-linecap="round" stroke-linejoin="round">
+
+        <!-- Arc de cercle (flèche circulaire = remboursement) -->
+        <path d="M 152 256
+                 A 104 104 0 1 1 360 256"
+              stroke-width="26"
+              opacity="0.9"/>
+
+        <!-- Pointe de la flèche de l'arc (en haut à droite) -->
+        <path d="M 360 256
+                 L 360 196
+                 L 300 196"
+              stroke-width="26"
+              opacity="0.9"/>
+
+        <!-- Symbole € au centre -->
+        <text x="256" y="290"
+              text-anchor="middle"
+              font-family="-apple-system, 'SF Pro Display', 'Inter', 'Segoe UI', system-ui, sans-serif"
+              font-size="168"
+              font-weight="800"
+              fill="#ffffff"
+              stroke="none"
+              letter-spacing="-8">€</text>
+    </g>
+
+    <!-- ─── PETIT POINT LUMINEUX (accent) ────────────────────── -->
+    <circle cx="256" cy="404" r="10" fill="#ffffff" opacity="0.85"/>
+    <circle cx="256" cy="404" r="18" fill="#ffffff" opacity="0.15"/>
+</svg>
