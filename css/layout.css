@@ -1,0 +1,473 @@
+/* ═══════════════════════════════════════════════════════════════
+   LAYOUT.CSS — Structure de l'app, tab bar, overlays, safe areas
+   ═══════════════════════════════════════════════════════════════ */
+
+/* ─────────────────────────────────────────────────────────────
+   1. STRUCTURE PRINCIPALE
+   ───────────────────────────────────────────────────────────── */
+.main-app {
+    display: flex;
+    flex-direction: column;
+    height: 100vh;
+    height: 100dvh; /* dvh = dynamic viewport height (iOS barre d'adresse) */
+    width: 100%;
+    overflow: hidden;
+    position: relative;
+}
+
+/* Conteneur des écrans (au-dessus de la tab bar) */
+.screen-container {
+    flex: 1;
+    position: relative;
+    overflow: hidden;
+    /* Le contenu de chaque écran scrolle dans son propre conteneur */
+}
+
+/* Un écran = une section plein espace */
+.screen {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    animation: screenFadeIn 0.22s ease;
+}
+
+/* Chaque écran a un header collant + une zone scrollable */
+.screen-header {
+    flex-shrink: 0;
+    padding: calc(var(--safe-top) + 12px) var(--sp-4) 12px;
+    background: rgba(11, 14, 20, 0.85);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border-bottom: 1px solid var(--border);
+    z-index: 10;
+}
+
+.screen-header h1 {
+    font-size: 1.5rem;
+    font-weight: 700;
+    letter-spacing: -0.5px;
+    color: #fff;
+}
+
+.screen-header .screen-subtitle {
+    font-size: 0.75rem;
+    color: var(--text-muted);
+    margin-top: 2px;
+    letter-spacing: 0.2px;
+}
+
+.screen-body {
+    flex: 1;
+    overflow-y: auto;
+    overflow-x: hidden;
+    -webkit-overflow-scrolling: touch;
+    /* Padding bas pour ne pas passer sous la tab bar */
+    padding: var(--sp-4) var(--sp-4)
+             calc(var(--tabbar-height) + var(--safe-bottom) + var(--sp-6));
+}
+
+/* Barre d'actions secondaire sous le header (filtres, recherche…) */
+.screen-toolbar {
+    flex-shrink: 0;
+    padding: var(--sp-3) var(--sp-4);
+    background: var(--bg);
+    border-bottom: 1px solid var(--border);
+}
+
+/* ─────────────────────────────────────────────────────────────
+   2. TAB BAR (bas de l'écran, façon iOS)
+   ───────────────────────────────────────────────────────────── */
+.tab-bar {
+    flex-shrink: 0;
+    display: flex;
+    align-items: stretch;
+    justify-content: space-around;
+    height: calc(var(--tabbar-height) + var(--safe-bottom));
+    padding-bottom: var(--safe-bottom);
+    background: rgba(18, 22, 30, 0.92);
+    backdrop-filter: blur(30px);
+    -webkit-backdrop-filter: blur(30px);
+    border-top: 1px solid var(--border);
+    z-index: 50;
+    /* Empêche la tab bar de scroller avec le contenu */
+    position: relative;
+}
+
+.tab-item {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 3px;
+    padding: 6px 4px 4px;
+    color: var(--text-muted);
+    font-size: 0.65rem;
+    font-weight: 500;
+    letter-spacing: 0.1px;
+    transition: color var(--transition-fast);
+    position: relative;
+    cursor: pointer;
+    -webkit-user-select: none;
+    user-select: none;
+}
+
+.tab-item .tab-icon {
+    font-size: 1.35rem;
+    line-height: 1;
+    transition: transform var(--transition-fast);
+}
+
+.tab-item .tab-label {
+    font-size: 0.65rem;
+    font-weight: 600;
+    line-height: 1;
+}
+
+.tab-item:active .tab-icon {
+    transform: scale(0.88);
+}
+
+/* Onglet actif */
+.tab-item.active {
+    color: var(--accent);
+}
+
+.tab-item.active .tab-icon {
+    transform: translateY(-1px);
+}
+
+/* Petit badge de compteur sur un onglet (ex. nombre de relances) */
+.tab-item .tab-badge {
+    position: absolute;
+    top: 4px;
+    right: calc(50% - 22px);
+    min-width: 18px;
+    height: 18px;
+    padding: 0 5px;
+    border-radius: var(--radius-full);
+    background: var(--red);
+    color: #fff;
+    font-size: 0.65rem;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    line-height: 1;
+    box-shadow: 0 2px 6px rgba(255, 69, 58, 0.4);
+}
+
+/* ─────────────────────────────────────────────────────────────
+   3. BOUTON FLOTTANT "+" (ajout de dossier)
+   ───────────────────────────────────────────────────────────── */
+.fab {
+    position: fixed;
+    right: calc(var(--safe-right) + 18px);
+    bottom: calc(var(--tabbar-height) + var(--safe-bottom) + 18px);
+    width: 56px;
+    height: 56px;
+    border-radius: 50%;
+    background: var(--accent);
+    color: #fff;
+    font-size: 1.75rem;
+    font-weight: 300;
+    line-height: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 6px 20px rgba(59, 130, 246, 0.5),
+                0 2px 6px rgba(0, 0, 0, 0.3);
+    cursor: pointer;
+    transition: transform var(--transition-fast),
+                box-shadow var(--transition-fast);
+    z-index: 40;
+    -webkit-tap-highlight-color: transparent;
+}
+
+.fab:active {
+    transform: scale(0.92);
+    box-shadow: 0 3px 12px rgba(59, 130, 246, 0.4);
+}
+
+/* ─────────────────────────────────────────────────────────────
+   4. OVERLAYS (détail, formulaire, confirmation)
+   ───────────────────────────────────────────────────────────── */
+.overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 100;
+    background: var(--bg);
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    animation: overlaySlideUp 0.28s cubic-bezier(0.25, 0.1, 0.25, 1);
+}
+
+/* Overlay de confirmation : petite boîte centrée avec fond flouté */
+#confirmOverlay {
+    background: rgba(0, 0, 0, 0.6);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    align-items: center;
+    justify-content: center;
+    padding: var(--sp-5);
+    animation: fadeIn 0.2s ease;
+}
+
+/* Header des overlays (détail, formulaire) */
+.overlay-header {
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--sp-3);
+    padding: calc(var(--safe-top) + 12px) var(--sp-4) 12px;
+    background: rgba(18, 22, 30, 0.92);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border-bottom: 1px solid var(--border);
+    z-index: 10;
+}
+
+.overlay-header h2 {
+    font-size: 1.0625rem;
+    font-weight: 700;
+    letter-spacing: -0.3px;
+    color: #fff;
+    flex: 1;
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+/* Bouton "retour / fermer" dans le header */
+.overlay-close {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 6px 10px 6px 6px;
+    margin-left: -6px;
+    border-radius: var(--radius-full);
+    background: transparent;
+    color: var(--accent);
+    font-size: 0.9rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: background var(--transition-fast);
+}
+
+.overlay-close:active {
+    background: rgba(59, 130, 246, 0.15);
+}
+
+/* Bouton d'action à droite du header */
+.overlay-action {
+    padding: 8px 14px;
+    border-radius: var(--radius-full);
+    background: var(--accent);
+    color: #fff;
+    font-size: 0.85rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background var(--transition-fast),
+                transform var(--transition-fast);
+}
+
+.overlay-action:active {
+    transform: scale(0.95);
+    background: var(--accent-strong);
+}
+
+.overlay-action:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+    transform: none;
+}
+
+/* Corps scrollable des overlays */
+.overlay-body {
+    flex: 1;
+    overflow-y: auto;
+    overflow-x: hidden;
+    -webkit-overflow-scrolling: touch;
+    padding: var(--sp-4) var(--sp-4)
+             calc(var(--safe-bottom) + var(--sp-6));
+}
+
+/* ─────────────────────────────────────────────────────────────
+   5. ÉCRAN DE VERROUILLAGE (PIN)
+   ───────────────────────────────────────────────────────────── */
+.lock-screen {
+    position: fixed;
+    inset: 0;
+    z-index: 200;
+    background: var(--bg);
+    background-image:
+        radial-gradient(ellipse at 50% 0%, rgba(26, 42, 74, 0.35) 0%, transparent 70%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: var(--sp-6);
+    padding-top: calc(var(--safe-top) + var(--sp-6));
+    padding-bottom: calc(var(--safe-bottom) + var(--sp-6));
+    animation: fadeIn 0.2s ease;
+}
+
+.lock-screen .lock-logo {
+    font-size: 3rem;
+    margin-bottom: var(--sp-4);
+}
+
+.lock-screen h2 {
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: #fff;
+    margin-bottom: var(--sp-2);
+}
+
+.lock-screen .lock-subtitle {
+    font-size: 0.85rem;
+    color: var(--text-muted);
+    margin-bottom: var(--sp-8);
+    text-align: center;
+}
+
+/* Points du PIN (4 ronds qui se remplissent) */
+.lock-dots {
+    display: flex;
+    gap: var(--sp-4);
+    margin-bottom: var(--sp-8);
+}
+
+.lock-dot {
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    border: 2px solid var(--text-muted);
+    background: transparent;
+    transition: all var(--transition-fast);
+}
+
+.lock-dot.filled {
+    background: var(--accent);
+    border-color: var(--accent);
+    box-shadow: 0 0 12px rgba(59, 130, 246, 0.6);
+}
+
+/* Shake quand le PIN est faux */
+.lock-dots.shake {
+    animation: shake 0.4s cubic-bezier(0.36, 0.07, 0.19, 0.97);
+}
+
+/* Pavé numérique 3×4 */
+.lock-pad {
+    display: grid;
+    grid-template-columns: repeat(3, 76px);
+    gap: var(--sp-4);
+    justify-content: center;
+}
+
+.lock-key {
+    width: 76px;
+    height: 76px;
+    border-radius: 50%;
+    background: var(--surface-2);
+    color: #fff;
+    font-size: 1.6rem;
+    font-weight: 500;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: background var(--transition-fast),
+                transform var(--transition-fast);
+    -webkit-tap-highlight-color: transparent;
+    user-select: none;
+}
+
+.lock-key:active {
+    background: var(--surface-3);
+    transform: scale(0.92);
+}
+
+.lock-key.lock-key-empty {
+    background: transparent;
+    cursor: default;
+    pointer-events: none;
+}
+
+.lock-key.lock-key-delete {
+    font-size: 1.4rem;
+    background: transparent;
+}
+
+.lock-key.lock-key-delete:active {
+    background: rgba(255, 255, 255, 0.06);
+}
+
+.lock-error {
+    margin-top: var(--sp-4);
+    height: 20px;
+    font-size: 0.8rem;
+    color: var(--red);
+    text-align: center;
+    font-weight: 500;
+}
+
+/* ─────────────────────────────────────────────────────────────
+   6. ANIMATIONS
+   ───────────────────────────────────────────────────────────── */
+@keyframes screenFadeIn {
+    from { opacity: 0; transform: translateY(6px); }
+    to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes overlaySlideUp {
+    from { transform: translateY(100%); }
+    to   { transform: translateY(0); }
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to   { opacity: 1; }
+}
+
+@keyframes shake {
+    10%, 90% { transform: translateX(-2px); }
+    20%, 80% { transform: translateX(4px); }
+    30%, 50%, 70% { transform: translateX(-6px); }
+    40%, 60% { transform: translateX(6px); }
+}
+
+/* ─────────────────────────────────────────────────────────────
+   7. ADAPTATIONS ÉCRANS
+   ───────────────────────────────────────────────────────────── */
+
+/* iPhone SE / petits écrans : on réduit les touches du pavé PIN */
+@media (max-width: 375px) {
+    .lock-pad {
+        grid-template-columns: repeat(3, 68px);
+        gap: var(--sp-3);
+    }
+    .lock-key {
+        width: 68px;
+        height: 68px;
+        font-size: 1.4rem;
+    }
+}
+
+/* iPhone Pro Max / grands écrans : on respire un peu */
+@media (min-width: 430px) {
+    .screen-body {
+        padding-left: var(--sp-5);
+        padding-right: var(--sp-5);
+    }
+    .screen-header {
+        padding-left: var(--sp-5);
+        padding-right: var(--sp-5);
+    }
+}
