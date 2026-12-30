@@ -1,0 +1,297 @@
+/* ═══════════════════════════════════════════════════════════════
+   BASE.CSS — Variables, reset, typographie, utilitaires
+   Thème sombre modernisé façon iOS
+   ═══════════════════════════════════════════════════════════════ */
+
+/* ─────────────────────────────────────────────────────────────
+   1. VARIABLES GLOBALES
+   ───────────────────────────────────────────────────────────── */
+:root {
+    /* Couleurs de fond (thème sombre conservé) */
+    --bg: #0b0e14;
+    --bg-elevated: #12161e;
+    --surface: #12161e;
+    --surface-2: #1a1f2b;
+    --surface-3: #212837;
+
+    /* Bordures */
+    --border: #242c3b;
+    --border-light: #2f3849;
+
+    /* Texte */
+    --text: #f0f0f5;
+    --text-secondary: #b0b8c5;
+    --text-muted: #6b7280;
+
+    /* Accents / statuts */
+    --accent: #3b82f6;
+    --accent-strong: #2563eb;
+    --green: #34c759;
+    --amber: #f59e0b;
+    --amber-light: #fbbf24;
+    --red: #ff453a;
+    --purple: #8b5cf6;
+    --purple-light: #a78bfa;
+
+    /* Couleurs de statut (bg translucide + texte vif) */
+    --statut-attente-bg: rgba(245, 158, 11, 0.14);
+    --statut-attente-fg: #fbbf24;
+    --statut-encours-bg: rgba(59, 130, 246, 0.14);
+    --statut-encours-fg: #60a5fa;
+    --statut-termine-bg: rgba(52, 199, 89, 0.14);
+    --statut-termine-fg: #34c759;
+    --statut-refuse-bg: rgba(255, 69, 58, 0.14);
+    --statut-refuse-fg: #ff453a;
+
+    /* Priorités */
+    --prio-haute-fg: #ff453a;
+    --prio-haute-bg: rgba(255, 69, 58, 0.14);
+    --prio-normale-fg: #60a5fa;
+    --prio-normale-bg: rgba(59, 130, 246, 0.14);
+    --prio-basse-fg: #8b93a7;
+    --prio-basse-bg: rgba(139, 147, 167, 0.14);
+
+    /* Arrondis (échelle iOS) */
+    --radius-xs: 8px;
+    --radius-sm: 12px;
+    --radius: 16px;
+    --radius-lg: 20px;
+    --radius-xl: 26px;
+    --radius-full: 999px;
+
+    /* Espacements */
+    --sp-1: 4px;
+    --sp-2: 8px;
+    --sp-3: 12px;
+    --sp-4: 16px;
+    --sp-5: 20px;
+    --sp-6: 24px;
+    --sp-8: 32px;
+
+    /* Transitions */
+    --transition: 0.25s cubic-bezier(0.25, 0.1, 0.25, 1);
+    --transition-fast: 0.15s cubic-bezier(0.25, 0.1, 0.25, 1);
+
+    /* Ombres */
+    --shadow-sm: 0 2px 10px rgba(0, 0, 0, 0.2);
+    --shadow-md: 0 8px 25px rgba(0, 0, 0, 0.35);
+    --shadow-lg: 0 30px 60px rgba(0, 0, 0, 0.6);
+
+    /* Safe areas iPhone (encoche en haut, barre home en bas) */
+    --safe-top: env(safe-area-inset-top, 0px);
+    --safe-bottom: env(safe-area-inset-bottom, 0px);
+    --safe-left: env(safe-area-inset-left, 0px);
+    --safe-right: env(safe-area-inset-right, 0px);
+
+    /* Hauteur de la tab bar (utilisée par les écrans) */
+    --tabbar-height: 62px;
+    --header-height: 56px;
+
+    /* Typographie */
+    --font-system: -apple-system, BlinkMacSystemFont, 'SF Pro Display',
+                   'SF Pro Text', 'Inter', 'Segoe UI', system-ui, sans-serif;
+    --font-mono: ui-monospace, 'SF Mono', 'Menlo', 'Courier New', monospace;
+
+    /* Couleur de fond de l'app (utilisée par <html> et <body>) */
+    color-scheme: dark;
+}
+
+/* ─────────────────────────────────────────────────────────────
+   2. RESET
+   ───────────────────────────────────────────────────────────── */
+*, *::before, *::after {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    -webkit-tap-highlight-color: transparent;
+}
+
+html {
+    font-size: 16px;
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+    background: var(--bg);
+}
+
+body {
+    font-family: var(--font-system);
+    font-size: 0.9375rem;
+    line-height: 1.4;
+    color: var(--text);
+    background: var(--bg);
+    min-height: 100vh;
+    min-height: 100dvh;
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+
+    /* Empêche la sélection de texte accidentelle sur les boutons */
+    -webkit-user-select: none;
+    user-select: none;
+
+    /* Empêche le "bounce" élastique sur iOS quand on tire la page */
+    overscroll-behavior-y: none;
+
+    /* Fond dégradé subtil (identité visuelle conservée) */
+    background-image:
+        radial-gradient(ellipse at 50% 0%, rgba(26, 42, 74, 0.19) 0%, transparent 70%),
+        radial-gradient(ellipse at 80% 100%, rgba(26, 42, 74, 0.12) 0%, transparent 60%);
+    background-attachment: fixed;
+}
+
+/* Les champs de saisie restent sélectionnables */
+input, textarea, select {
+    -webkit-user-select: text;
+    user-select: text;
+    font-family: inherit;
+}
+
+/* Boutons et liens : pas de style par défaut */
+button {
+    font-family: inherit;
+    font-size: inherit;
+    color: inherit;
+    background: none;
+    border: none;
+    cursor: pointer;
+    outline: none;
+}
+
+a {
+    color: var(--accent);
+    text-decoration: none;
+}
+a:hover { text-decoration: underline; }
+
+img, svg, video {
+    display: block;
+    max-width: 100%;
+}
+
+ul, ol { list-style: none; }
+
+/* ─────────────────────────────────────────────────────────────
+   3. TYPOGRAPHIE iOS
+   ───────────────────────────────────────────────────────────── */
+h1, h2, h3, h4 {
+    font-weight: 700;
+    letter-spacing: -0.4px;
+    line-height: 1.2;
+}
+
+h1 { font-size: 1.5rem; }
+h2 { font-size: 1.25rem; }
+h3 { font-size: 1.0625rem; }
+h4 { font-size: 0.9375rem; }
+
+small { font-size: 0.75rem; }
+
+.text-secondary { color: var(--text-secondary); }
+.text-muted { color: var(--text-muted); }
+.text-accent { color: var(--accent); }
+.text-green { color: var(--green); }
+.text-amber { color: var(--amber); }
+.text-red { color: var(--red); }
+
+.text-center { text-align: center; }
+.text-right { text-align: right; }
+
+.font-mono { font-family: var(--font-mono); }
+.font-bold { font-weight: 700; }
+.font-semibold { font-weight: 600; }
+
+.uppercase {
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    font-size: 0.7rem;
+    font-weight: 600;
+}
+
+/* ─────────────────────────────────────────────────────────────
+   4. UTILITAIRES D'AFFICHAGE
+   ───────────────────────────────────────────────────────────── */
+[hidden] { display: none !important; }
+
+.flex { display: flex; }
+.flex-col { flex-direction: column; }
+.flex-wrap { flex-wrap: wrap; }
+.items-center { align-items: center; }
+.items-start { align-items: flex-start; }
+.justify-between { justify-content: space-between; }
+.justify-center { justify-content: center; }
+.gap-1 { gap: var(--sp-1); }
+.gap-2 { gap: var(--sp-2); }
+.gap-3 { gap: var(--sp-3); }
+.gap-4 { gap: var(--sp-4); }
+.flex-1 { flex: 1; }
+.min-w-0 { min-width: 0; }
+
+.w-full { width: 100%; }
+
+.mt-2 { margin-top: var(--sp-2); }
+.mt-3 { margin-top: var(--sp-3); }
+.mt-4 { margin-top: var(--sp-4); }
+.mb-2 { margin-bottom: var(--sp-2); }
+.mb-3 { margin-bottom: var(--sp-3); }
+.mb-4 { margin-bottom: var(--sp-4); }
+
+/* Scrollbar masquée sur iOS (le swipe suffit) */
+::-webkit-scrollbar { width: 0; height: 0; }
+
+/* Mais sur desktop on garde une scrollbar discrète */
+@media (hover: hover) and (pointer: fine) {
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb {
+        background: #2c3544;
+        border-radius: 20px;
+    }
+    ::-webkit-scrollbar-thumb:hover { background: #3e4a5c; }
+}
+
+/* ─────────────────────────────────────────────────────────────
+   5. ACCESSIBILITÉ
+   ───────────────────────────────────────────────────────────── */
+/* Focus visible uniquement au clavier (pas au tap) */
+:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+}
+
+/* Respecte "Réduire les animations" d'iOS */
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+}
+
+/* ─────────────────────────────────────────────────────────────
+   6. ÉTATS SPÉCIFIQUES iOS
+   ───────────────────────────────────────────────────────────── */
+/* Empêche le zoom auto sur les inputs (iOS zoom si font-size < 16px) */
+input, textarea, select {
+    font-size: 16px; /* ≥ 16px obligatoire pour éviter le zoom iOS */
+}
+
+/* Couleur des placeholders */
+::placeholder {
+    color: var(--text-muted);
+    opacity: 1;
+}
+
+/* Autofill (Chrome/Safari) : on garde le thème sombre */
+input:-webkit-autofill,
+input:-webkit-autofill:hover,
+input:-webkit-autofill:focus {
+    -webkit-text-fill-color: var(--text);
+    -webkit-box-shadow: 0 0 0 1000px var(--surface-2) inset;
+    transition: background-color 5000s ease-in-out 0s;
+}
+
+/* Couleur de sélection */
+::selection {
+    background: rgba(59, 130, 246, 0.35);
+    color: #fff;
+}
